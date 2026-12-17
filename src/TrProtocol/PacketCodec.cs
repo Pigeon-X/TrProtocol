@@ -130,7 +130,7 @@ public static class PacketCodec
             throw new InvalidOperationException("Packet header is incomplete.");
 
         var totalLength = BinaryPrimitives.ReadUInt16LittleEndian(packetData);
-        if (totalLength < 2 || totalLength > packetData.Length)
+        if (totalLength < 3 || totalLength > packetData.Length)
             throw new InvalidOperationException($"Invalid packet length: {totalLength}");
 
         var payloadLength = totalLength - 2;

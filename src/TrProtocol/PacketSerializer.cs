@@ -46,9 +46,10 @@ public class PacketSerializer(bool client)
         ushort totalLength = br0.ReadUInt16();
      
         int payloadLen = totalLength - 2;
-        if (payloadLen < 0) throw new Exception("Invalid packet length");
+        if (payloadLen < 1) throw new InvalidDataException("Missing packet ID.");
 
-        byte[] payload = br0.ReadBytes(payloadLen);
+        byte[] payload = new byte[payloadLen];
+        br0.BaseStream.ReadExactly(payload);
         
         unsafe
         {

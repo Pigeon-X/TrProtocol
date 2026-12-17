@@ -14,7 +14,7 @@ public partial struct NetTextModule : INetModulesPacket, ISideSpecific
     [S2COnly]
     public TextS2C? TextS2C;
     public override readonly string ToString() {
-        if (TextC2S is not null) {
+        if (TextS2C is not null) {
             return $"[S2C] {TextS2C}";
         }
         else if (TextC2S is not null) {

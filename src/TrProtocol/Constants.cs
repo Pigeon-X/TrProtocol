@@ -2,6 +2,7 @@
 
 public static class Constants
 {
+    public const string GameVersion = "1.4.6.2";
     public const int ProtocolVersion = 329;
     public const string VersionString = "Terraria329";
 
